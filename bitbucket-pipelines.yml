@@ -36,4 +36,4 @@ pipelines:
           # Build
           - docker build -t $IMAGE_NAME .
           # Push
-          - docker push $IMAGE_NAME
+          - docker push $IMAGE_NAME 
