@@ -24,7 +24,7 @@ pipelines:
           - echo "${SSH_KEY}" | base64 --decode > ~/.ssh/id_rsa
           - chmod 600 ~/.ssh/id_rsa
           - ssh-keyscan github.com >> ~/.ssh/known_hosts
-          - git remote add github-mirror git@github.com:SamaraSilvia81/agenda-de-compromissos-socket.git
+          - git remote add github-mirror git@github.com:SamaraSilvia81/UFPE-Plataformas-Dist-2025/agenda-de-compromissos-socket-tcp.git
           - git push --all github-mirror
     - step:
         name: Build and Push to Docker Hub
@@ -32,5 +32,5 @@ pipelines:
           - docker
         script:
           - echo $DOCKER_HUB_APP_PASSWORD | docker login --username $DOCKER_HUB_USER --password-stdin
-          - docker build -t samarasilvia81/agenda-de-compromissos-socket:latest .
-          - docker push samarasilvia81/agenda-de-compromissos-socket:latest
+          - docker build -t samarasilvia81/UFPE-Plataformas-Dist-2025/agenda-de-compromissos-socket-tcp:latest .
+          - docker push ssamarasilvia81/UFPE-Plataformas-Dist-2025/agenda-de-compromissos-socket-tcpt:latest
