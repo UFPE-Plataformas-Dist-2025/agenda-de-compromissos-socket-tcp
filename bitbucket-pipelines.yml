@@ -26,11 +26,14 @@ pipelines:
           - ssh-keyscan github.com >> ~/.ssh/known_hosts
           - git remote add github-mirror git@github.com:UFPE-Plataformas-Dist-2025/agenda-de-compromissos-socket-tcp.git
           - git push --all github-mirror
-    - step:
+   - step:
         name: Build and Push to Docker Hub
         services:
           - docker
         script:
+          - export IMAGE_NAME=$DOCKER_HUB_USER/ufpe-agenda-socket-tcp:latest
           - echo $DOCKER_HUB_APP_PASSWORD | docker login --username $DOCKER_HUB_USER --password-stdin
-          - docker build -t samarasilvia81/UFPE-Plataformas-Dist-2025/agenda-de-compromissos-socket-tcp:latest .
-          - docker push ssamarasilvia81/UFPE-Plataformas-Dist-2025/agenda-de-compromissos-socket-tcpt:latest
+          # Build
+          - docker build -t $IMAGE_NAME .
+          # Push
+          - docker push $IMAGE_NAME
